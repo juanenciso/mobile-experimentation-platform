@@ -56,26 +56,33 @@ mobile-experimentation-platform/
 │   └── analyze_experiment.py       # Core analysis script
 ├── requirements.txt
 └── README.md
+```
+---
 
-⚙️ Setup & Installation
+## ⚙️ Setup & Installation
 
 From the project root:
 
 # 1. Create and activate virtual environment
+```
 python3 -m venv .venv
 source .venv/bin/activate   # macOS / Linux
+```
 
 # 2. Install dependencies
+```
 pip install --upgrade pip
 pip install -r requirements.txt
-
+```
 
 🧪 1. Generate synthetic experiments
 
 This script simulates 5 experiments with 5,000 users each, randomized 50/50 into control and treatment.
 
+```
 python src/generate_experiments.py
-
+```
+```
 The dataset includes:
 
 experiment_id
@@ -103,15 +110,16 @@ Treatment effects are heterogeneous:
 Higher uplift for high-value users
 
 Different uplift per country
-
-📊 2. Analyze an experiment
-
+```
+## 📊 2. Analyze an experiment
+```
 Run: python src/analyze_experiment.py --experiment-id 1
-
+```
 The script will:
-
+```
 Load the selected experiment from data/experiments_simulated.csv.
-
+```
+```
 Run randomization checks:
 
 Treatment share ≈ 50%
@@ -135,8 +143,9 @@ Effect size (Cohen’s d)
 Power given current sample size
 
 Required sample size per group to achieve 80% power
-
+```
 Example output (summary):
+```
  === Summary ===
 Conversion uplift: 0.0204 (p=0.0099)
 Revenue diff: 0.1356 (p=0.00036)
@@ -148,10 +157,11 @@ segment  n_treat  n_control  conv_treat  conv_control    uplift
    high      ...        ...     0.1457       0.0913    0.0544
     mid      ...        ...     0.1037       0.0789    0.0247
     low      ...        ...     0.0622       0.0653   -0.0031
+```
 
 This shows that the treatment works especially well for high-value users, which is exactly the kind of insight product teams care about.
 
-📐 3. Power analysis & sample size
+## 📐 3. Power analysis & sample size
 
 The script also performs a simplified power analysis based on the observed uplift in conversion:
 
@@ -162,20 +172,21 @@ Estimates the power of the current experiment
 Computes required sample size per group for target power (e.g. 80%)
 
 Example:
-
+```
 === Power analysis (simplified) ===
 Approx. Cohen's d: 0.077
 Sample size per group: 2425
 Alpha: 0.05
 Estimated power: 0.766
 Required n per group for power=0.80: 2637
-
+```
 This is useful to answer:
 
-“Is this experiment underpowered?”
+**“Is this experiment underpowered?”**
 “How many users do we actually need to detect this uplift reliably?”
 
-🧠 How this can be extended
+---
+## 🧠 How this can be extended
 
 Possible extensions to grow this into an even more advanced portfolio project:
 
@@ -194,3 +205,10 @@ Display power & sample size recommendations
 Add multiple testing correction (FDR control) when running many experiments
 
 Simulate and detect underpowered / invalid experiments automatically
+
+---
+
+## 🙋‍♂️ Author
+
+Juan Sebastián Enciso García
+Data Scientist | Machine Learning | Reinforcement Learning
